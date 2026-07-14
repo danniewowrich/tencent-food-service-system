@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>食饮「营销顾问」十大服务体系</title>
+<style>
+  /* ===== Reset & Base ===== */
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+  
+  :root {
+    --bg: #F5F7FA;
+    --card-bg: #FFFFFF;
+    --primary: #1A5FB4;
+    --primary-light: #E8F0FE;
+    --accent-blue: #2196F3;
+    --accent-green: #00B894;
+    --accent-orange: #FF9800;
+    --accent-purple: #8E44AD;
+    --accent-red: #E74C3C;
+    --dark: #1B1F2E;
+    --text-primary: #1B1F2E;
+    --text-secondary: #5C6B7D;
+    --text-light: #8896A5;
+    --border: #E8ECF1;
+    --shadow: 0 2px 12px rgba(0,0,0,0.06);
+    --shadow-lg: 0 8px 32px rgba(0,0,0,0.10);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ===== Header ===== */
+  .header {
+    text-align: center;
+    padding: 60px 20px 40px;
+    background: linear-gradient(180deg, #FFFFFF 0%, var(--bg) 100%);
+  }
+  .header-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: var(--primary);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .header h1 {
+    font-size: clamp(24px, 4vw, 36px);
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.5px;
+    margin-bottom: 12px;
+  }
+  .header-desc {
+    font-size: 15px;
+    color: var(--text-secondary);
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+
+  /* ===== Container ===== */
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+
+  /* ===== Tree Diagram ===== */
+  .tree-wrapper {
+    position: relative;
+    padding: 40px 0;
+  }
+
+  /* Root Node */
+  .root-node {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: linear-gradient(135deg, #1A5FB4, #2979FF);
+    color: white;
+    padding: 16px 32px;
+    border-radius: 50px;
+    font-size: 18px;
+    font-weight: 700;
+    box-shadow: 0 4px 20px rgba(26,95,180,0.35);
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+  }
+  .root-node::after {
+    content: '';
+    position: absolute;
+    bottom: -30px;
+    left: 50%;
+    width: 2px;
+    height: 30px;
+    background: var(--border);
+  }
+
+  /* Level 1 */
+  .level-1 {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    margin-top: 50px;
+    position: relative;
+  }
+  .level-1::before {
+    content: '';
+    position: absolute;
+    top: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 70%;
+    height: 2px;
+    background: var(--border);
+  }
+
+  /* L1 Node */
+  .l1-node {
+    position: relative;
+    text-align: center;
+    width: 160px;
+  }
+  .l1-node::before {
+    content: '';
+    position: absolute;
+    top: -25px;
+    left: 50%;
+    width: 2px;
+    height: 25px;
+    background: var(--border);
+  }
+  .l1-box {
+    background: var(--card-bg);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 20px;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--text-primary);
+    box-shadow: var(--shadow);
+    transition: all 0.3s ease;
+    cursor: default;
+  }
+  .l1-box:hover {
+    border-color: var(--primary);
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+  }
+
+  /* Level 2 connector from L1 */
+  .l1-node.has-children::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 22px;
+    background: var(--border);
+  }
+
+  /* Level 2 groups */
+  .level-2-groups {
+    display: flex;
+    justify-content: center;
+    gap: 48px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+  }
+  .l2-group {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .l2-group::before {
+    content: '';
+    position: absolute;
+    top: -22px;
+    left: 50%;
+    width: 2px;
+    height: 22px;
+    background: var(--border);
+  }
+
+  /* L2 Node */
+  .l2-node {
+    background: var(--card-bg);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.04);
+    position: relative;
+  }
+  .l2-node::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    width: 2px;
+    height: 18px;
+    background: var(--border);
+  }
+
+  /* L2 horizontal bar for siblings */
+  .l2-siblings {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+  }
+  .l2-siblings > div:first-child::before {
+    display: none; /* first child doesn't need the vertical line up */
+  }
+
+  /* Level 3 - Privilege cards */
+  .privilege-card {
+    background: var(--card-bg);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    max-width: 380px;
+    min-width: 320px;
+    box-shadow: var(--shadow);
+    position: relative;
+    transition: all 0.3s ease;
+    margin-top: 18px;
+  }
+  .privilege-card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+  }
+  .privilege-card::before {
+    content: '';
+    position: absolute;
+    top: -18px;
+    left: 28px;
+    width: 2px;
+    height: 18px;
+    background: var(--border);
+  }
+  .priv-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .priv-icon {
+    font-size: 18px;
+    line-height: 1;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .priv-title {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--text-primary);
+    line-height: 1.45;
+  }
+  .priv-title .tag {
+    display: inline-block;
+    background: linear-gradient(135deg, #FFF3E0, #FFE0B2);
+    color: #E65100;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-right: 4px;
+  }
+  .priv-desc {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.65;
+    padding-left: 28px;
+  }
+  .priv-desc .highlight {
+    color: var(--accent-red);
+    font-weight: 600;
+  }
+  .priv-desc .highlight-blue {
+    color: var(--primary);
+    font-weight: 600;
+  }
+
+  /* ===== Color accents per category ===== */
+  .cat-zhying .l1-box { border-color: #BBDEFB; background: linear-gradient(135deg,#E3F2FD,#F5FAFF); color: #1565C0; }
+  .cat-xinxila .l1-box { border-color: #B39DDB; background: linear-gradient(135deg,#EDE7F6,#F5F3FF); color: #6A1B9A; }
+
+  .priv-card-1 .priv-icon,
+  .priv-card-9 .priv-icon { filter: hue-rotate(200deg); } /* blue-ish */
+
+  /* ===== Bottom info section ===== */
+  .info-section {
+    margin-top: 60px;
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 32px;
+    box-shadow: var(--shadow);
+  }
+  .info-section h3 {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  .info-item {
+    padding: 18px;
+    background: var(--bg);
+    border-radius: var(--radius-sm);
+    border-left: 3px solid var(--primary);
+  }
+  .info-item h4 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+  .info-item p {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  /* ===== Footer ===== */
+  .footer {
+    background: var(--dark);
+    color: rgba(255,255,255,0.55);
+    text-align: center;
+    padding: 32px 20px;
+    font-size: 13px;
+    margin-top: 60px;
+  }
+  .footer strong {
+    color: rgba(255,255,255,0.85);
+  }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 900px) {
+    .level-1 { flex-direction: column; align-items: center; gap: 40px; }
+    .level-1::before { display: none; }
+    .l1-node::before { display: none; }
+    .privilege-card { max-width: 100%; min-width: unset; }
+    .container { padding: 0 16px 60px; }
+    .header { padding: 40px 16px 30px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== Header ===== -->
+<header class="header">
+  <div class="header-tag">SERVICE SYSTEM</div>
+  <h1>食饮「营销顾问」十大服务体系</h1>
+  <p class="header-desc">从增值服务到信息拉通，覆盖自营、分销全链路，为食饮品牌提供端到端的营销顾问服务与专属权益保障。</p>
+</header>
+
+<div class="container">
+
+  <!-- ===== Tree Structure ===== -->
+  <div class="tree-wrapper">
+
+    <!-- Root -->
+    <div class="root-node">
+      📋 食饮「营销顾问」十大服务体系
+    </div>
+
+    <!-- Level 1 -->
+    <div class="level-1">
+
+      <!-- 增值服务 -->
+      <div class="l1-node has-children cat-zhying">
+        <div class="l1-box">增值服务</div>
+
+        <div class="l2-group" style="margin-top:16px;">
+          <!-- 自营场景类 -->
+          <div style="display:flex;flex-direction:column;align-items:center;">
+            <div class="l2-node">自营场景类</div>
+
+            <!-- 自营的子节点 -->
+            <div class="l2-siblings" style="margin-top:12px;">
+              <!-- 商品arup&丰富度 -->
+              <div class="privilege-card priv-card-1">
+                <div class="priv-header">
+                  <span class="priv-icon">✨</span>
+                  <div class="priv-title"><span class="tag">【专属权益1】</span>选品/开品定制服务</div>
+                </div>
+                <div class="priv-desc">基于品牌定位与品类趋势，提供定制化选品策略与开品节奏规划，助力品牌精准切入市场。</div>
+              </div>
+
+              <!-- 人群资产&持续性 -->
+              <div class="privilege-card priv-card-2">
+                <div class="priv-header">
+                  <span class="priv-icon">✨</span>
+                  <div class="priv-title"><span class="tag">【专属权益2】</span>CAC拉新解决方案</div>
+                </div>
+                <div class="priv-desc">系统性降低获客成本，从人群洞察到投放优化，提供全链路CAC管控方案。</div>
+              </div>
+
+              <!-- 生意量级&健康度 -->
+              <div class="privilege-card priv-card-3">
+                <div class="priv-header">
+                  <span class="priv-icon">✨</span>
+                  <div class="priv-title"><span class="tag">【专属权益3】</span>生意体检服务：大盘/竞品对标诊断—执行→提升→复盘</div>
+                </div>
+                <div class="priv-desc">定期生意健康度诊断，对标行业大盘与竞品表现，输出可执行的提升方案并跟踪复盘闭环。</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 分销场景类 -->
+          <div style="display:flex;flex-direction:column;align-items:center;margin-left:40px;">
+            <div class="l2-node">分销场景类</div>
+
+            <!-- 分销的子节点：达播 -->
+            <div class="l2-siblings" style="margin-top:12px;">
+              <div class="l2-node-inner" style="font-size:13px;font-weight:600;color:var(--text-secondary);padding:6px 14px;background:#F0F2F5;border-radius:6px;">达播</div>
+
+              <!-- 达播下的三个卡片 -->
+              <div style="display:flex;flex-direction:column;gap:12px;margin-top:12px;">
+                <div class="privilege-card priv-card-4">
+                  <div class="priv-header">
+                    <span class="priv-icon">✨</span>
+                    <div class="priv-title"><span class="tag">【专属权益4】</span>K800商达选品会·月度（<span class="highlight">全量达人招募</span>）</div>
+                  </div>
+                  <div class="priv-desc">门槛：<span class="highlight-blue">近30天日耗1万元以上或环比+10%</span>，包见面，但包播不包上</div>
+                </div>
+
+                <div class="privilege-card priv-card-5">
+                  <div class="priv-header">
+                    <span class="priv-icon">✨</span>
+                    <div class="priv-title"><span class="tag">【专属权益5】</span>K800-品牌专场撮合会·月度（<span class="highlight">289名单筛选</span>）</div>
+                  </div>
+                  <div class="priv-desc">门槛：<span class="highlight-blue">近30天日耗3万元以上或环比+30%</span>，包见面，包见面，但包播不包上</div>
+                </div>
+
+                <div class="privilege-card priv-card-6">
+                  <div class="priv-header">
+                    <span class="priv-icon">✨</span>
+                    <div class="priv-title"><span class="tag">【专属权益6】</span>K800-测品专属达人库·持续（<span class="highlight">食品垂类达人</span>）</div>
+                  </div>
+                  <div class="priv-desc">门槛：<span class="highlight-blue">近30天日耗5万元以上或环比+50%</span>，包见面，但包播不包上</div>
+                </div>
+              </div>
+
+              <!-- 达人短视频 -->
+              <div style="margin-top:16px;">
+                <div class="l2-node">达人短视频</div>
+                <div style="display:flex;flex-direction:column;gap:12px;margin-top:12px;">
+                  <div class="privilege-card priv-card-7">
+                    <div class="priv-header">
+                      <span class="priv-icon">✨</span>
+                      <div class="priv-title"><span class="tag">【专属权益7】</span>团长撮合</div>
+                    </div>
+                    <div class="priv-desc">对接优质团长资源，实现社群/私域渠道的高效分销拓展。</div>
+                  </div>
+
+                  <div class="privilege-card priv-card-8">
+                    <div class="priv-header">
+                      <span class="priv-icon">✨</span>
+                      <div class="priv-title"><span class="tag">【专属权益8】</span>明星/短代/互选种草/素材集采</div>
+                    </div>
+                    <div class="priv-desc">整合明星、短视频达人、互选种草及内容素材集采的一站式内容服务。</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 品效合一类 -->
+          <div style="display:flex;flex-direction:column;align-items:center;margin-left:40px;">
+            <div class="l2-node">品效合一类</div>
+            <div class="l2-siblings" style="margin-top:12px;">
+              <div class="privilege-card priv-card-9">
+                <div class="priv-header">
+                  <span class="priv-icon">✨</span>
+                  <div class="priv-title"><span class="tag">【专属权益9】</span>如翼数据 → 四力诊断 → 解决方案 · 标准化分析SOP</div>
+                </div>
+                <div class="priv-desc">基于如翼数据能力，输出四力诊断报告，匹配标准化解决方案SOP，驱动品效合一。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div><!-- end 增值服务 -->
+
+      <!-- 信息拉通 -->
+      <div class="l1-node cat-xinxila">
+        <div class="l1-box">信息拉通</div>
+        <div class="privilege-card" style="margin-top:18px;max-width:360px;">
+          <div class="priv-header">
+            <span class="priv-icon">✨</span>
+            <div class="priv-title"><span class="tag">【专属权益10】</span>私董会</div>
+          </div>
+          <div class="priv-desc"><strong>线下：</strong>K800私享会·季度　<strong>线上：</strong>榜单/案例首发<br><br>汇聚行业高层，共享前沿洞察与最佳实践案例。</div>
+        </div>
+      </div>
+
+    </div><!-- end level-1 -->
+
+  </div><!-- end tree wrapper -->
+
+  <!-- ===== Info Section ===== -->
+  <section class="info-section">
+    <h3>📊 服务体系总览</h3>
+    <div class="info-grid">
+      <div class="info-item">
+        <h4>🎯 覆盖范围</h4>
+        <p>自营 + 分销双场景，商品、人群、达播、短视频、品效全链路覆盖</p>
+      </div>
+      <div class="info-item">
+        <h4>🏆 专属权益</h4>
+        <p>10大专属权益，按消耗量级分层解锁，越高阶享受越多深度服务</p>
+      </div>
+      <div class="info-item">
+        <h4>🔄 持续运营</h4>
+        <p>月度选品会、专场撮合、达人库持续更新、季度私董会长线陪伴</p>
+      </div>
+      <div class="info-item">
+        <h4>📈 数据驱动</h4>
+        <p>如翼数据赋能，四力诊断标准化SOP，让每项服务有据可依</p>
+      </div>
+    </div>
+  </section>
+
+</div><!-- end container -->
+
+<!-- ===== Footer ===== -->
+<footer class="footer">
+  <p><strong>腾讯营销 · 食饮行业营销顾问</strong></p>
+  <p style="margin-top:8px;font-size:12px;">十大服务体系 · 全链路赋能品牌增长</p>
+</footer>
+
+</body>
+</html>
